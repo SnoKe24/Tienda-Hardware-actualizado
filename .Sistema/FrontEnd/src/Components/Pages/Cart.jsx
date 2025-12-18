@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom"; // ← para redirigir a CarritoPage
+import { useNavigate } from "react-router-dom"; 
 import axios from "axios";
 import "../style/Cart.css";
 
 function Cart({ isOpen, onClose }) {
   const [items, setItems] = useState([]);
-  const navigate = useNavigate(); // ← hook de react-router para navegar
+  const navigate = useNavigate(); 
 
   // Cargar carrito desde backend cuando se abre el modal
   useEffect(() => {
@@ -32,7 +32,7 @@ function Cart({ isOpen, onClose }) {
     }
   }, [isOpen]);
 
-  // Calcular total general en el frontend (reduce)
+  // total general front
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -72,12 +72,10 @@ function Cart({ isOpen, onClose }) {
                     <p className="item-price">${item.price.toFixed(2)}</p>
                   </div>
                   <div className="item-quantity">
-                    {/* Aquí podrías agregar botones +/- para cambiar cantidad */}
                   </div>
                   <div className="item-total">
                     ${(item.price * item.quantity).toFixed(2)}
                   </div>
-                  {/* BOTÓN ELIMINAR PRODUCTO */}
                   <button
                     className="remove-btn"
                     onClick={() => {
@@ -98,7 +96,7 @@ function Cart({ isOpen, onClose }) {
               ))}
             </div>
 
-            {/* RESUMEN DEL CARRITO */}
+            {/* Resumen Del Carrito */}
             <div className="cart-summary">
               <div className="summary-row">
                 <span>Subtotal:</span>
@@ -114,10 +112,10 @@ function Cart({ isOpen, onClose }) {
               </div>
             </div>
 
-            {/* ACCIONES DEL CARRITO */}
+            {/* Acciones del Carrito */}
             <div className="cart-actions">
 
-              {/* BOTÓN VACIAR CARRITO */}
+              {/* Vaciar Carrito */}
               <button
                 className="btn btn-outline"
                 onClick={() => {
@@ -132,7 +130,7 @@ function Cart({ isOpen, onClose }) {
                 Vaciar carrito
               </button>
 
-              {/* BOTÓN CONTINUAR COMPRA → CarritoPage.jsx */}
+              {/*Boton continuar compra - CarritoPage.jsx */}
               <button
                 className="btn btn-secondary"
                 onClick={() => navigate("/CarritoPage")}

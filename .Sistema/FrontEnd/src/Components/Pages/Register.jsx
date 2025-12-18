@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import Swal from "sweetalert2"; // 🔹 Importar SweetAlert2
+import Swal from "sweetalert2"; 
 import "../style/Formularios.css";
 import { Link } from "react-router-dom";
 
@@ -20,7 +20,7 @@ export default function Register() {
                 Email,
             });
 
-            // 🔹 SweetAlert de éxito
+            // SweetAlert 
             Swal.fire({
                 icon: "success",
                 title: "Registro exitoso",
@@ -36,7 +36,7 @@ export default function Register() {
         } catch (error) {
             console.error("Error al registrar usuario:", error);
 
-            // 🔹 SweetAlert de error
+            // SweetAlert
             Swal.fire({
                 icon: "error",
                 title: "Error",

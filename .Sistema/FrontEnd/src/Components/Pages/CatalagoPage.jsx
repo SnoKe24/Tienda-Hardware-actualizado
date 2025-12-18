@@ -29,7 +29,7 @@ function CatalogoPage() {
                 </div>
             </header>
 
-            {/* Catálogo dinámico */}
+            {/* Catálogo */}
             <CatalogoProductos productos={productos} />
         </main>
     );

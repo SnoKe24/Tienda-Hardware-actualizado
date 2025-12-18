@@ -8,10 +8,10 @@ function Header({ cartCount }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const navigate = useNavigate();
 
-  // 🔹 Obtener usuario desde localStorage
+  // usuario desde localStorage
   const user = JSON.parse(localStorage.getItem("user"));
 
-  // 🔹 Logout
+  // Logout
   const handleLogout = () => {
     localStorage.removeItem("authToken");
     localStorage.removeItem("user");
@@ -23,17 +23,17 @@ function Header({ cartCount }) {
       <div className="container">
         <div className="header-content">
 
-          {/* LOGO */}
+          {/* Logo */}
           <div className="logo">
             <img src={LogoTipo} alt="" title="Logo" className="logo-icon" />
           </div>
 
-          {/* NAVEGACIÓN */}
+          {/* Navegacion */}
           <nav className={`nav ${isMenuOpen ? "active" : ""}`}>
             <Link to="/Inicio">Home</Link>
             <Link to="/CatalogoPage">Catálogo de Productos</Link>
 
-            {/* 🔹 Solo admins ven estas rutas */}
+            {/* Ruta Protegida */}
             {user?.rol === 1 && (
               <>
                 <Link to="/RegistrarProducto">Registrar Producto</Link>
@@ -41,7 +41,7 @@ function Header({ cartCount }) {
               </>
             )}
 
-            {/* 🔹 Condicional login/register */}
+            {/* Condicional login/register */}
             {user ? (
               <>
                 <span className="user-greeting">Hola, {user.nombre} 👋</span>
@@ -57,9 +57,7 @@ function Header({ cartCount }) {
             )}
           </nav>
 
-          {/* ACCIONES DEL HEADER */}
           <div className="header-actions">
-            {/* BOTÓN DEL CARRITO */}
             <button
               className="cart-button"
               onClick={() => setIsCartOpen(!isCartOpen)}

@@ -21,7 +21,7 @@ export default function LoginForm() {
                 Password,
             });
             
-            // 🔹 Ahora guardamos token y usuario con rol
+            // guardamos token y usuario con rol
             const { token, mensaje, usuario } = response.data;
             localStorage.setItem("authToken", token);
             localStorage.setItem("user", JSON.stringify(usuario));
@@ -32,7 +32,7 @@ export default function LoginForm() {
                 text: mensaje || "Inicio de sesión exitoso",
                 confirmButtonColor: "#3085d6",
             }).then(() => {
-                navigate("/Inicio"); // Redirige a la ruta correcta
+                navigate("/Inicio");
             });
         } catch (err) {
             setError(err.response?.data?.error || "Error al iniciar sesión");

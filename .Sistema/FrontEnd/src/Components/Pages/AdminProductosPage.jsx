@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import "../style/AdminProductosPage.css"; // 🔹 Importamos el CSS específico
+import "../style/AdminProductosPage.css"; 
 import Swal from "sweetalert2";
 
 function AdminProductosPage() {
@@ -25,7 +25,7 @@ function AdminProductosPage() {
             await axios.delete(`http://localhost:3000/cargar/productos/${id}`);
             setProductos(productos.filter((p) => p.Id !== id));
 
-            // 🔹 SweetAlert en lugar de alert()
+            // SweetAlert 
             Swal.fire({
                 icon: "success",
                 title: "Producto eliminado",
@@ -42,7 +42,7 @@ function AdminProductosPage() {
             });
         }
     };
-    // 🔹 Descargar Excel de compras
+    // Excel de compras
     const descargarExcel = () => {
         window.open("http://localhost:3000/api/compra/compras/excel", "_blank");
     };
@@ -50,7 +50,6 @@ function AdminProductosPage() {
     return (
         <main className="admin-container">
             <h2 className="admin-title">Administrar Productos</h2>
-            {/* Botón para descargar Excel */}
             <button className="btn-excel" onClick={descargarExcel}>
                 Descargar Excel de Compras Diarias 📊
             </button>

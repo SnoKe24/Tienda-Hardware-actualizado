@@ -26,9 +26,9 @@ function FeaturedProducts() {
         const fetchProductos = async () => {
             try {
                 const res = await axios.get("http://localhost:3000/cargar/ObtenerProductos");
-                // 🔹 Ordenar por ID (últimos agregados al final)
+                // Ordenar últimos agregados al final
                 const sorted = res.data.sort((a, b) => a.Id - b.Id);
-                // 🔹 Tomar los últimos 4
+                // Ultimos 4 productos
                 const ultimos4 = sorted.slice(-4);
                 setProducts(ultimos4);
             } catch (err) {
@@ -38,7 +38,6 @@ function FeaturedProducts() {
         fetchProductos();
     }, []);
 
-    // 🔹 Función para añadir al carrito
     const agregarAlCarrito = async (producto) => {
         try {
             const token = localStorage.getItem("authToken");

@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 import "../style/EditarProductoPage.css"
 
 function EditarProductoPage() {
-    const { id } = useParams(); // 🔹 obtener el ID del producto desde la URL (/editar/:id)
+    const { id } = useParams(); // obtener el ID del producto 
     const navigate = useNavigate();
 
     // 🔹 Estado para el formulario
@@ -17,7 +17,7 @@ function EditarProductoPage() {
         imagen: null,
     });
 
-    // 🔹 Cargar datos del producto al entrar a la página
+    // Cargar datos del producto
     useEffect(() => {
         const fetchProducto = async () => {
             try {
@@ -39,7 +39,7 @@ function EditarProductoPage() {
         fetchProducto();
     }, [id]);
 
-    // 🔹 Guardar cambios
+    // Guardar cambios
     const guardarEdicion = async () => {
         try {
             const data = new FormData();
@@ -53,7 +53,7 @@ function EditarProductoPage() {
                 headers: { "Content-Type": "multipart/form-data" },
             });
 
-            // 🔹 SweetAlert en lugar de alert()
+            // SweetAlert 
             Swal.fire({
                 icon: "success",
                 title: "Producto actualizado",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import Swal from "sweetalert2"; // 🔹 Importar SweetAlert2
+import Swal from "sweetalert2"; 
 import "../style/Formularios.css";
 
 export default function RegistrarProducto() {
@@ -44,7 +44,7 @@ export default function RegistrarProducto() {
                 }
             );
 
-            // 🔹 SweetAlert de éxito
+            // SweetAlert 
             Swal.fire({
                 icon: "success",
                 title: "Producto registrado",
@@ -56,7 +56,7 @@ export default function RegistrarProducto() {
         } catch (error) {
             console.error("Error al guardar el producto:", error);
 
-            // 🔹 SweetAlert de error
+            // SweetAlert
             Swal.fire({
                 icon: "error",
                 title: "Error",

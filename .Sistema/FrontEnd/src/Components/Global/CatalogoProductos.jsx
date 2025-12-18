@@ -1,5 +1,5 @@
 import axios from "axios";
-import Swal from "sweetalert2"; // 🔹 Importar SweetAlert2
+import Swal from "sweetalert2"; 
 export default function CatalogoProductos({ productos }) {
     const agregarAlCarrito = async (producto) => {
         try {
@@ -16,7 +16,7 @@ export default function CatalogoProductos({ productos }) {
                     headers: { Authorization: `Bearer ${token}` },
                 }
             );
-            // 🔹 SweetAlert de éxito
+            // SweetAlert
             Swal.fire({
                 icon: "success",
                 title: "Producto agregado",
@@ -26,7 +26,7 @@ export default function CatalogoProductos({ productos }) {
         } catch (error) {
             console.error("Error al agregar al carrito:", error);
 
-            // 🔹 SweetAlert de error
+            // SweetAlert
             Swal.fire({
                 icon: "error",
                 title: "Error",
@@ -40,7 +40,6 @@ export default function CatalogoProductos({ productos }) {
             <div className="catalogo-grid">
                 {productos.map((producto, index) => (
                     <div key={index} className="catalogo-card">
-                                                {/* Contenedor fijo para la imagen */}
                         <div className="catalogo-card-img">
                             <img src={`http://localhost:3000/Upload/productos/${producto.Imagen}`} alt={producto.Nombre} />
                         </div>
